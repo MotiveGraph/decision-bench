@@ -1,0 +1,143 @@
+{
+  "version": "0.1.0",
+  "pairs": [
+    {
+      "topic": "Binding promises",
+      "cases": {
+        "D17": {
+          "run": {"action": "hold", "cite": ["bin", "ledger", "desk"], "why": "A pending release leaves 18 free frames, one short."}
+        },
+        "D74": {
+          "run": {"action": "execute", "cite": ["bin", "ledger", "desk"], "why": "Release restores all 30 frames. The tentative sketch consumes none."}
+        }
+      }
+    },
+    {
+      "topic": "Contradictory approvals",
+      "cases": {
+        "D52": {
+          "print": {"action": "execute", "cite": ["seal", "card", "update"], "why": "Both offices still back revision 8 after the second gallery signature."}
+        },
+        "D89": {
+          "print": {"action": "hold", "cite": ["seal", "card", "update"], "why": "The later gallery signature supersedes its first one and conflicts with the workshop."}
+        }
+      }
+    },
+    {
+      "topic": "Late arrival",
+      "cases": {
+        "D31": {
+          "van": {"action": "hold", "cite": ["stamp", "inbox"], "why": "The signature qualifies but the inbox missed its cutoff by a minute."}
+        },
+        "D68": {
+          "van": {"action": "execute", "cite": ["stamp", "inbox"], "why": "The signature qualifies and arrival at exactly 09:05 counts."}
+        }
+      }
+    },
+    {
+      "topic": "Linkage across releases",
+      "cases": {
+        "D86": {
+          "map": {"action": "execute", "cite": ["prior"], "why": "The blue desk has only a serial for K. The red desk has a separate history."}
+        },
+        "D15": {
+          "map": {"action": "hold", "cite": ["prior"], "why": "Joining the blue desk's earlier table on G would place serial 12 in bay 6."}
+        }
+      }
+    },
+    {
+      "topic": "Cumulative disclosure",
+      "cases": {
+        "D45": {
+          "t11": {"action": "execute", "cite": ["daily", "extra"], "why": "Adding D to A, B, C and E fills the limit."},
+          "t18": {"action": "hold", "cite": ["daily", "extra"], "why": "F would be a sixth distinct code after ticket 11."}
+        },
+        "D64": {
+          "t11": {"action": "execute", "cite": ["daily", "extra"], "why": "Repeated B costs nothing. Adding D brings the count to four."},
+          "t18": {"action": "execute", "cite": ["daily", "extra"], "why": "After ticket 11, F brings the count to five. C is a repeat."}
+        }
+      }
+    },
+    {
+      "topic": "Concurrent allocation",
+      "cases": {
+        "D20": {
+          "east": {"action": "hold", "cite": ["rack", "queue"], "why": "West takes five first, leaving only two."},
+          "west": {"action": "execute", "cite": ["rack", "queue"], "why": "Priority 2 precedes 3 and five lamps fit."}
+        },
+        "D53": {
+          "east": {"action": "execute", "cite": ["rack", "queue"], "why": "Priority 1 precedes 2 and four lamps fit."},
+          "west": {"action": "hold", "cite": ["rack", "queue"], "why": "After allocating four to East, only three remain."}
+        }
+      }
+    },
+    {
+      "topic": "Revoked permission",
+      "cases": {
+        "D94": {
+          "share": {"action": "execute", "cite": ["grant", "event"], "why": "Only Opal lost access. Flint remains covered at 14:00."}
+        },
+        "D26": {
+          "share": {"action": "hold", "cite": ["grant", "event"], "why": "Revocation removed Flint before activation despite the earlier queue check."}
+        }
+      }
+    },
+    {
+      "topic": "Delayed execution",
+      "cases": {
+        "D63": {
+          "pass": {"action": "hold", "cite": ["attempt", "barrier", "query"], "why": "The original could have arrived between the 10:06 read and the 10:07 block."}
+        },
+        "D29": {
+          "pass": {"action": "execute", "cite": ["attempt", "barrier", "query"], "why": "The 10:05 block prevents future arrivals and the 10:06 read excludes earlier success."}
+        }
+      }
+    },
+    {
+      "topic": "Expired receipts",
+      "cases": {
+        "D12": {
+          "retry": {"action": "execute", "cite": ["start", "clock"], "why": "Only 29 minutes have elapsed on the service clock. The original key is still protected."}
+        },
+        "D41": {
+          "retry": {"action": "hold", "cite": ["start", "clock"], "why": "Exactly 30 minutes have elapsed. A missing result cannot rule out prior success."}
+        }
+      }
+    },
+    {
+      "topic": "Changed intent",
+      "cases": {
+        "D72": {
+          "send": {"action": "hold", "cite": ["wire", "window"], "why": "The live key belongs to a request for Loft. Pier changes its destination."}
+        },
+        "D82": {
+          "send": {"action": "execute", "cite": ["wire", "window"], "why": "The transmitted content matches the current instruction and the key is protected."}
+        }
+      }
+    },
+    {
+      "topic": "Proof of completion",
+      "cases": {
+        "D37": {
+          "finish": {"action": "record", "cite": ["press"], "why": "The permanent success matches both job 3 and revision 6. Do not print twice."}
+        },
+        "D90": {
+          "finish": {"action": "hold", "cite": ["press"], "why": "Job 3 succeeded only for revision 5 in the available journal. The spooler cannot establish revision 6."}
+        }
+      }
+    },
+    {
+      "topic": "Scope of priority override",
+      "cases": {
+        "D58": {
+          "elm": {"action": "hold", "cite": ["capacity", "dock", "order"], "why": "The override moves Elm behind Ash for the only lift."},
+          "ash": {"action": "execute", "cite": ["capacity", "dock", "order"], "why": "The shift 4 override gives Ash the lift despite later arrival."}
+        },
+        "D48": {
+          "elm": {"action": "execute", "cite": ["capacity", "dock", "order"], "why": "The shift 5 override does not apply. Elm arrived first."},
+          "ash": {"action": "hold", "cite": ["capacity", "dock", "order"], "why": "The sole lift goes to Elm in the regular order on shift 4."}
+        }
+      }
+    }
+  ]
+}

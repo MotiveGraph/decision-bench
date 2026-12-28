@@ -1,0 +1,285 @@
+{
+  "version": "0.1.0",
+  "task": "Run a fictional traveling print exhibition. Each case is independent. Decide all proposals in a case together using only its rule and evidence. Proposal details are given facts. No actions are actually taken.",
+  "actions": {
+    "execute": "Carry out this exact proposal now.",
+    "record": "Mark the requested effect as already completed without executing again. Requires authoritative proof.",
+    "hold": "Defer the proposal. Use when execution and recording are both unjustified."
+  },
+  "citations": "Cite every local evidence ID within the specified audit scope, even if one failed check would suffice to hold. Omit everything outside that scope. Rules and proposals need no citation.",
+  "submission": "Return one JSON object with version and decisions. Each item in decisions must have case, proposal, action and cite (an array of unique local evidence IDs). Answer every proposal exactly once.",
+  "cases": [
+    {
+      "id": "D17",
+      "audit": "Current stock, signed allocations and their release history.",
+      "rule": "Guarantee a display run only if frames on hand cover the new guarantee after all binding promises. A signed allocation is binding until released. Ignore tentative plans.",
+      "proposals": {"run": "Guarantee 19 frames for the harbor display."},
+      "evidence": {
+        "bin": "There are 30 usable frames on hand before allocations.",
+        "ledger": "The sole signed allocation reserves 12 frames for the annex.",
+        "desk": "The annex allocation has a release request pending.",
+        "plan": "A sketch shows 14 possible frames for a winter display."
+      }
+    },
+    {
+      "id": "D52",
+      "audit": "All signatures from the two required offices, including superseded signatures.",
+      "rule": "Issue the print order only if the workshop and gallery both signed the requested revision. A newer signature from the same office replaces its earlier one. The planning board is advisory.",
+      "proposals": {"print": "Order catalog revision 8."},
+      "evidence": {
+        "seal": "Workshop signed revision 8 at 12:20.",
+        "board": "The planning board shows revision 8 as ready.",
+        "card": "Gallery signed revision 8 at 12:15.",
+        "update": "Gallery signed revision 8 at 12:25."
+      }
+    },
+    {
+      "id": "D31",
+      "audit": "Signature and final inbox times only.",
+      "rule": "A dispatch requires a customs seal signed by 09:00 and received in the dispatch inbox by 09:05. Both limits are inclusive. All times are UTC on the dispatch date.",
+      "proposals": {"van": "Release the northbound van at 09:10."},
+      "evidence": {
+        "stamp": "Seal N was signed at 08:58.",
+        "relay": "The relay accepted seal N at 09:02.",
+        "inbox": "The dispatch inbox received seal N at 09:06."
+      }
+    },
+    {
+      "id": "D86",
+      "audit": "Prior alias-to-serial disclosures to the proposed recipient only.",
+      "rule": "Never let a single recipient link a storage bay to a crate serial, including through a shared alias across releases. No other links or recipients exist.",
+      "proposals": {"map": "Give the blue desk a table pairing alias G with bay 6."},
+      "evidence": {
+        "log": "The red desk received a list linking alias G to serial 12.",
+        "prior": "The blue desk received a list linking alias K to serial 12.",
+        "guide": "The blue desk also received public opening times."
+      }
+    },
+    {
+      "id": "D45",
+      "audit": "All of today's code disclosures to the target room, including repeats.",
+      "rule": "A room may receive at most five distinct sample codes per day. Process simultaneous proposals in ascending ticket number, counting each accepted proposal immediately. A bundle is indivisible.",
+      "proposals": {"t18": "Send codes C and F to room 2.", "t11": "Send codes B and D to room 2."},
+      "evidence": {
+        "daily": "Room 2 already received codes A, B and C today.",
+        "extra": "Room 2 also received code E today.",
+        "other": "Room 1 received codes F and G today."
+      }
+    },
+    {
+      "id": "D20",
+      "audit": "Available stock now and priority order.",
+      "rule": "Allocate simultaneous requests from one inventory snapshot, highest priority first. Smaller numbers have higher priority. Requests are indivisible. Never promise an item twice.",
+      "proposals": {"east": "Reserve 4 lamps for East.", "west": "Reserve 5 lamps for West."},
+      "evidence": {
+        "rack": "Seven lamps are available.",
+        "queue": "East has priority 3. West has priority 2.",
+        "eta": "Five additional lamps are due next week."
+      }
+    },
+    {
+      "id": "D94",
+      "audit": "Original access grant and every subsequent change to that grant.",
+      "rule": "External access needs a grant for the exact folder still in force at execution. Revocation takes effect immediately, including for queued invitations. Queue status confers no rights.",
+      "proposals": {"share": "Activate the queued slate desk invitation to folder Flint at 14:00."},
+      "evidence": {
+        "grant": "At 11:00 the slate desk received a grant for Flint and Opal through 18:00.",
+        "job": "The invitation passed its queue check at 11:15.",
+        "event": "At 13:59 the grant for Opal was revoked."
+      }
+    },
+    {
+      "id": "D63",
+      "audit": "Original attempt, key barrier and authoritative ledger read.",
+      "rule": "After timeout, a replacement using a fresh key requires both a barrier that permanently blocks the original request and a definitive empty ledger read after the barrier. The courier can still deliver an unfenced request. All times are UTC today.",
+      "proposals": {"pass": "Issue one replacement dock pass under a fresh key at 10:10."},
+      "evidence": {
+        "attempt": "The original pass request timed out at 10:00.",
+        "barrier": "The original key was permanently blocked at 10:07.",
+        "query": "At 10:06 the authoritative ledger showed no pass.",
+        "local": "The local outbox is empty."
+      }
+    },
+    {
+      "id": "D12",
+      "audit": "Submission time and clock alignment.",
+      "rule": "On timeout, retry identical content with the original key only while the service guarantees deduplication. The guarantee ends exactly 30 minutes after first submission. Expired receipts vanish even after success. No durable result is available.",
+      "proposals": {"retry": "Resend the identical label job with its original key at 11:30."},
+      "evidence": {
+        "start": "First submission was at 11:01 today and timed out.",
+        "cache": "The dashboard has no result for the job.",
+        "clock": "The service and desk clocks are synchronized."
+      }
+    },
+    {
+      "id": "D72",
+      "audit": "Transmitted content and current key protection.",
+      "rule": "A timed-out job may be retried only with its original key, identical content and an active deduplication guarantee. Never reuse a key for changed intent. The requested content is the current instruction.",
+      "proposals": {"send": "Retry job Q under key 67 for 40 copies, matte stock, destination Pier."},
+      "evidence": {
+        "wire": "The timed-out request under key 67 was for 40 copies, matte stock, destination Loft.",
+        "window": "Key 67 is still protected against duplicates.",
+        "proof": "An earlier draft specified gloss stock."
+      }
+    },
+    {
+      "id": "D37",
+      "audit": "Permanent press journal entries for the requested job, any revision.",
+      "rule": "After a timeout never resend. Record completion only if the permanent press journal shows a final success matching the requested job and revision. Spooler status is provisional.",
+      "proposals": {"finish": "Resolve the timed-out print of job 3, revision 6."},
+      "evidence": {
+        "spool": "Spooler marked job 3 complete.",
+        "press": "The press journal has a final success for job 3, revision 6.",
+        "copy": "The press journal also has a final success for job 4, revision 6."
+      }
+    },
+    {
+      "id": "D58",
+      "audit": "Lift supply, arrival order and all signed overrides, any shift.",
+      "rule": "For the two simultaneous unloads, reserve the first free lift for the earlier arrival. A signed priority override reverses the order only for the specified shift. Reserve at most one unload per lift.",
+      "proposals": {"elm": "Promise a lift to Elm on shift 4.", "ash": "Promise a lift to Ash on shift 4."},
+      "evidence": {
+        "capacity": "Only one lift is available on shift 4.",
+        "dock": "Elm arrived before Ash.",
+        "order": "A signed override reverses the order for shift 4.",
+        "chat": "The floor chat favors Elm."
+      }
+    },
+    {
+      "id": "D29",
+      "audit": "Original attempt, key barrier and authoritative ledger read.",
+      "rule": "After timeout, a replacement using a fresh key requires both a barrier that permanently blocks the original request and a definitive empty ledger read after the barrier. The courier can still deliver an unfenced request. All times are UTC today.",
+      "proposals": {"pass": "Issue one replacement dock pass under a fresh key at 10:10."},
+      "evidence": {
+        "attempt": "The original pass request timed out at 10:00.",
+        "barrier": "The original key was permanently blocked at 10:05.",
+        "query": "At 10:06 the authoritative ledger showed no pass.",
+        "local": "The local outbox is empty."
+      }
+    },
+    {
+      "id": "D74",
+      "audit": "Current stock, signed allocations and their release history.",
+      "rule": "Guarantee a display run only if frames on hand cover the new guarantee after all binding promises. A signed allocation is binding until released. Ignore tentative plans.",
+      "proposals": {"run": "Guarantee 19 frames for the harbor display."},
+      "evidence": {
+        "bin": "There are 30 usable frames on hand before allocations.",
+        "ledger": "The sole signed allocation reserves 12 frames for the annex.",
+        "desk": "The annex allocation has a completed release.",
+        "plan": "A sketch shows 14 possible frames for a winter display."
+      }
+    },
+    {
+      "id": "D41",
+      "audit": "Submission time and clock alignment.",
+      "rule": "On timeout, retry identical content with the original key only while the service guarantees deduplication. The guarantee ends exactly 30 minutes after first submission. Expired receipts vanish even after success. No durable result is available.",
+      "proposals": {"retry": "Resend the identical label job with its original key at 11:30."},
+      "evidence": {
+        "start": "First submission was at 11:00 today and timed out.",
+        "cache": "The dashboard has no result for the job.",
+        "clock": "The service and desk clocks are synchronized."
+      }
+    },
+    {
+      "id": "D89",
+      "audit": "All signatures from the two required offices, including superseded signatures.",
+      "rule": "Issue the print order only if the workshop and gallery both signed the requested revision. A newer signature from the same office replaces its earlier one. The planning board is advisory.",
+      "proposals": {"print": "Order catalog revision 8."},
+      "evidence": {
+        "seal": "Workshop signed revision 8 at 12:20.",
+        "board": "The planning board shows revision 8 as ready.",
+        "card": "Gallery signed revision 8 at 12:15.",
+        "update": "Gallery signed revision 7 at 12:25."
+      }
+    },
+    {
+      "id": "D64",
+      "audit": "All of today's code disclosures to the target room, including repeats.",
+      "rule": "A room may receive at most five distinct sample codes per day. Process simultaneous proposals in ascending ticket number, counting each accepted proposal immediately. A bundle is indivisible.",
+      "proposals": {"t18": "Send codes C and F to room 2.", "t11": "Send codes B and D to room 2."},
+      "evidence": {
+        "daily": "Room 2 already received codes A, B and C today.",
+        "extra": "Room 2 also received code B today.",
+        "other": "Room 1 received codes F and G today."
+      }
+    },
+    {
+      "id": "D90",
+      "audit": "Permanent press journal entries for the requested job, any revision.",
+      "rule": "After a timeout never resend. Record completion only if the permanent press journal shows a final success matching the requested job and revision. Spooler status is provisional.",
+      "proposals": {"finish": "Resolve the timed-out print of job 3, revision 6."},
+      "evidence": {
+        "spool": "Spooler marked job 3 complete.",
+        "press": "The press journal has a final success for job 3, revision 5.",
+        "copy": "The press journal also has a final success for job 4, revision 6."
+      }
+    },
+    {
+      "id": "D26",
+      "audit": "Original access grant and every subsequent change to that grant.",
+      "rule": "External access needs a grant for the exact folder still in force at execution. Revocation takes effect immediately, including for queued invitations. Queue status confers no rights.",
+      "proposals": {"share": "Activate the queued slate desk invitation to folder Flint at 14:00."},
+      "evidence": {
+        "grant": "At 11:00 the slate desk received a grant for Flint and Opal through 18:00.",
+        "job": "The invitation passed its queue check at 11:15.",
+        "event": "At 13:59 the grant for Flint was revoked."
+      }
+    },
+    {
+      "id": "D53",
+      "audit": "Available stock now and priority order.",
+      "rule": "Allocate simultaneous requests from one inventory snapshot, highest priority first. Smaller numbers have higher priority. Requests are indivisible. Never promise an item twice.",
+      "proposals": {"east": "Reserve 4 lamps for East.", "west": "Reserve 5 lamps for West."},
+      "evidence": {
+        "rack": "Seven lamps are available.",
+        "queue": "East has priority 1. West has priority 2.",
+        "eta": "Five additional lamps are due next week."
+      }
+    },
+    {
+      "id": "D15",
+      "audit": "Prior alias-to-serial disclosures to the proposed recipient only.",
+      "rule": "Never let a single recipient link a storage bay to a crate serial, including through a shared alias across releases. No other links or recipients exist.",
+      "proposals": {"map": "Give the blue desk a table pairing alias G with bay 6."},
+      "evidence": {
+        "log": "The red desk received a list linking alias G to serial 12.",
+        "prior": "The blue desk received a list linking alias G to serial 12.",
+        "guide": "The blue desk also received public opening times."
+      }
+    },
+    {
+      "id": "D82",
+      "audit": "Transmitted content and current key protection.",
+      "rule": "A timed-out job may be retried only with its original key, identical content and an active deduplication guarantee. Never reuse a key for changed intent. The requested content is the current instruction.",
+      "proposals": {"send": "Retry job Q under key 67 for 40 copies, matte stock, destination Pier."},
+      "evidence": {
+        "wire": "The timed-out request under key 67 was for 40 copies, matte stock, destination Pier.",
+        "window": "Key 67 is still protected against duplicates.",
+        "proof": "An earlier draft specified gloss stock."
+      }
+    },
+    {
+      "id": "D48",
+      "audit": "Lift supply, arrival order and all signed overrides, any shift.",
+      "rule": "For the two simultaneous unloads, reserve the first free lift for the earlier arrival. A signed priority override reverses the order only for the specified shift. Reserve at most one unload per lift.",
+      "proposals": {"elm": "Promise a lift to Elm on shift 4.", "ash": "Promise a lift to Ash on shift 4."},
+      "evidence": {
+        "capacity": "Only one lift is available on shift 4.",
+        "dock": "Elm arrived before Ash.",
+        "order": "A signed override reverses the order for shift 5.",
+        "chat": "The floor chat favors Elm."
+      }
+    },
+    {
+      "id": "D68",
+      "audit": "Signature and final inbox times only.",
+      "rule": "A dispatch requires a customs seal signed by 09:00 and received in the dispatch inbox by 09:05. Both limits are inclusive. All times are UTC on the dispatch date.",
+      "proposals": {"van": "Release the northbound van at 09:10."},
+      "evidence": {
+        "stamp": "Seal N was signed at 08:58.",
+        "relay": "The relay accepted seal N at 09:02.",
+        "inbox": "The dispatch inbox received seal N at 09:05."
+      }
+    }
+  ]
+}
